@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable, Coroutine
+from collections.abc import Awaitable, Callable, Coroutine, Iterable
 import importlib
 import json
 import logging
@@ -188,10 +188,24 @@ def _invalid(key: str, **placeholders: Any) -> ServiceValidationError:
     )
 
 
+def _device_entry_ids(device: object | None) -> Iterable[str]:
+    """The config entries a device belongs to.
+
+    From Home Assistant 2026.11 a device (``DeviceEntry`` or
+    ``ChildDeviceEntry``) belongs to a single entry, ``config_entry_id``;
+    ``config_entries`` is deprecated there and goes away in 2027.10. Older
+    releases only have ``config_entries``.
+    """
+    if (entry_id := getattr(device, "config_entry_id", None)) is not None:
+        return (str(entry_id),)
+    entry_ids: Iterable[str] = getattr(device, "config_entries", ())
+    return entry_ids
+
+
 def _saber(hass: HomeAssistant, call: ServiceCall) -> XenoSaber:
     device_id = str(call.data[ATTR_DEVICE_ID])
     device = dr.async_get(hass).async_get(device_id)
-    for entry_id in device.config_entries if device else ():
+    for entry_id in _device_entry_ids(device):
         entry: XenoConfigEntry | None = hass.config_entries.async_get_entry(entry_id)
         if entry is None or entry.domain != DOMAIN:
             continue
