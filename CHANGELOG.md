@@ -5,6 +5,13 @@ All notable changes to Xeno Saber BLE are listed here. The project uses
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [0.3.2](https://github.com/waps11/xeno-saber-ble-ha/compare/v0.3.1...v0.3.2) (2026-11-28)
+
+
+### Fixed
+
+* **services:** find a saber's entry without the API Home Assistant 2026.11 deprecates ([#20](https://github.com/waps11/xeno-saber-ble-ha/issues/20)) ([8003aa2](https://github.com/waps11/xeno-saber-ble-ha/commit/8003aa21dfe04bf514d25be94e7e1f0ef674a9f0))
+
 ## [0.3.1](https://github.com/waps11/xeno-saber-ble-ha/compare/v0.3.0...v0.3.1) (2026-10-26)
 
 
