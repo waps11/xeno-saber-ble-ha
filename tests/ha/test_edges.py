@@ -7,11 +7,12 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import mock_restore_cache
 
 from homeassistant.const import ATTR_ENTITY_ID, STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant, State
 from homeassistant.exceptions import HomeAssistantError
+
+from ha_helpers import mock_restore_cache
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_ollec_parity import DATA, _sent, _setup

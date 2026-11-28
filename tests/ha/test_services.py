@@ -7,10 +7,11 @@ from unittest.mock import MagicMock, patch
 import wave
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+
+from ha_helpers import MockConfigEntry
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from test_device_files import FileSaber

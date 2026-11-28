@@ -4,10 +4,10 @@ from pathlib import Path
 import sys
 from unittest.mock import MagicMock, patch
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from homeassistant.const import ATTR_ENTITY_ID, STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant
+
+from ha_helpers import MockConfigEntry
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from test_device import FakeSaber

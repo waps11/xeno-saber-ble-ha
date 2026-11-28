@@ -1,17 +1,13 @@
 # Test and lint dependencies for the newest supported Home Assistant (CI and
 # local: pip install -r requirements_test.txt && script/check).
-# The plugin pins the matching Home Assistant release, pytest and pytest-cov.
-pytest-homeassistant-custom-component==0.13.375
+# pytest-homeassistant is Home Assistant's own test package: its version is the
+# Home Assistant release it installs, with that release's pytest. Its bluetooth
+# extra adds what the bluetooth, usb and hassio components need.
+pytest-homeassistant[bluetooth]==2026.11.3
+pytest-cov==7.1.0
 ruff==0.17.3
 mypy==2.4.0
-# Requirements of the bluetooth and usb components this integration depends on,
-# at the versions that Home Assistant release pins (the plugin does not install them).
-aiousbwatcher==1.1.2
-serialx==1.11.0
+# The bluetooth component pins these too, but the extra does not: keep them at
+# the versions that Home Assistant release pins.
 bleak==3.0.2
-bleak-retry-connector==4.7.1
-bluetooth-adapters==2.4.0
-bluetooth-auto-recovery==1.6.4
-bluetooth-data-tools==1.29.24
 dbus-fast==5.0.22
-habluetooth==7.1.2

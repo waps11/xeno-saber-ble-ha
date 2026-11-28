@@ -5,11 +5,12 @@ import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.config_entries import SOURCE_BLUETOOTH, SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+
+from ha_helpers import MockConfigEntry
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from test_device import FakeSaber

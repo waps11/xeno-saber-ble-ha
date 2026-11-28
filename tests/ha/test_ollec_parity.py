@@ -7,16 +7,17 @@ import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
 
 from homeassistant.const import ATTR_ENTITY_ID, STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr, issue_registry as ir
 from homeassistant.util import dt as dt_util
+
+from ha_helpers import (
+    MockConfigEntry,
+    async_fire_time_changed,
+)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from test_device import FakeSaber
@@ -359,9 +360,9 @@ async def test_sync_udp_port_busy_raises_translated_error(
 
 
 async def test_sync_switch_restores_after_restart(hass: HomeAssistant) -> None:
-    from pytest_homeassistant_custom_component.common import mock_restore_cache
-
     from homeassistant.core import State
+
+    from ha_helpers import mock_restore_cache
 
     mock_restore_cache(hass, [State("switch.xeno3_color_sync", STATE_ON)])
     hass.states.async_set(
