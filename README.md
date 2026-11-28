@@ -152,6 +152,8 @@ uses the card instead.
 
 ## Installation
 
+Xeno Saber BLE needs Home Assistant 2026.2 or later.
+
 ### With HACS (recommended)
 
 1. In HACS (or *Settings → Marketplace* from Home Assistant 2026.11), search
@@ -524,7 +526,9 @@ The tests drive the protocol, the Bluetooth client and the file transfer
 against a simulated saber, then the whole integration inside a Home Assistant
 instance. GitHub Actions runs them on the oldest supported Home Assistant
 (2026.2, Python 3.13, `requirements_test_min.txt`) and the newest
-(`requirements_test.txt`, coverage above 95 %), plus Ruff, strict mypy,
+(`requirements_test.txt`, with Home Assistant's own `pytest-homeassistant`
+package, coverage above 95 %; a deprecated Home Assistant API used by the
+integration fails the tests), plus Ruff, strict mypy,
 `hassfest` and the HACS validation, on every push and pull request.
 `custom_components/xeno_saber_ble/quality_scale.yaml` records how each rule of
 Home Assistant's

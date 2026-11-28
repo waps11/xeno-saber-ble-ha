@@ -50,6 +50,6 @@ ignore = [
 
 [lint.isort]
 known-first-party = ["homeassistant"]
-known-local-folder = ["custom_components"]
+known-local-folder = ["custom_components", "ha_helpers"]
 force-sort-within-sections = true
 combine-as-imports = true

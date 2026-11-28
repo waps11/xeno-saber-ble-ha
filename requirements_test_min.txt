@@ -1,5 +1,6 @@
 # Tests on the oldest supported Home Assistant (hacs.json: 2026.2.0), Python 3.13.
-# Pinned on purpose: Dependabot leaves this file alone.
+# Pinned on purpose: Dependabot leaves this file alone. Home Assistant's own
+# test package starts at 2026.11, so this one uses the community package.
 pytest-homeassistant-custom-component==0.13.316
 aiousbwatcher==1.1.1
 pyserial==3.5
